@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Abhishekar Reddy Portfolio</title>
+  <style>
+    /* Reset & base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background: #f0f4f8;
+      color: #333;
+      line-height: 1.6;
+    }
+    a {
+      color: #0077ff;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      background: #1f2937;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+    nav .logo {
+      color: #fff;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+    nav ul li {
+      font-weight: 600;
+    }
+    nav ul li a {
+      color: #cbd5e1;
+      transition: color 0.3s;
+    }
+    nav ul li a:hover {
+      color: #fff;
+    }
+
+    /* Hero Section */
+    #home {
+      min-height: 90vh;
+      background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+      flex-direction: column;
+    }
+    #home img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 4px solid #fff;
+      margin-bottom: 1.5rem;
+      object-fit: cover;
+    }
+    #home h1 {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+    #home p {
+      font-size: 1.3rem;
+      max-width: 600px;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.3);
+    }
+
+    /* Section common styles */
+    section {
+      max-width: 1100px;
+      margin: 4rem auto;
+      padding: 0 1rem;
+    }
+    section h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+      color: #1e293b;
+      position: relative;
+      font-weight: 700;
+    }
+    section h2::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: #3b82f6;
+      margin: 0.5rem auto 0 auto;
+      border-radius: 2px;
+    }
+
+    /* Skills */
+    #skills .skill {
+      margin-bottom: 1.5rem;
+    }
+    #skills .skill-name {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #334155;
+    }
+    .progress-bar {
+      width: 100%;
+      background: #e2e8f0;
+      height: 20px;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .progress-bar > div {
+      height: 100%;
+      background: #3b82f6;
+      border-radius: 15px 0 0 15px;
+      transition: width 1s ease-in-out;
+    }
+
+    /* Projects */
+    #projects .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    #projects .project-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    #projects .project-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 30px rgba(0,0,0,0.15);
+    }
+    #projects .project-image {
+      height: 160px;
+      background: #94a3b8;
+      background-size: cover;
+      background-position: center;
+    }
+    #projects .project-content {
+      padding: 1.25rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    #projects .project-content h3 {
+      margin-bottom: 0.75rem;
+      color: #1e293b;
+    }
+    #projects .project-content p {
+      flex-grow: 1;
+      color: #475569;
+      margin-bottom: 1rem;
+    }
+    #projects .btn {
+      align-self: flex-start;
+      padding: 0.5rem 1rem;
+      background: #3b82f6;
+      color: white;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: background 0.3s;
+      text-decoration: none;
+    }
+    #projects .btn:hover {
+      background: #2563eb;
+    }
+
+    /* Contact */
+    #contact form {
+      max-width: 500px;
+      margin: 0 auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    #contact label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #334155;
+    }
+    #contact input,
+    #contact textarea {
+      width: 100%;
+      padding: 0.75rem;
+      margin-bottom: 1.25rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+      resize: vertical;
+      transition: border-color 0.3s;
+    }
+    #contact input:focus,
+    #contact textarea:focus {
+      border-color: #3b82f6;
+      outline: none;
+    }
+    #contact button {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    #contact button:hover {
+      background: #2563eb;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      background: #1f2937;
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      nav ul {
+        gap: 1rem;
+      }
+      #home h1 {
+        font-size: 2.25rem;
+      }
+      #home p {
+        font-size: 1.1rem;
+      }
+      #projects .project-content p {
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Abhishekar Reddy</div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section id="home">
+    <img src="https://avatars.githubusercontent.com/u/583231?v=4" alt="Profile Picture" />
+    <h1>Hi, I'm Abhishekar Reddy</h1>
+    <p>A passionate Web Developer & Designer creating awesome user experiences with clean, efficient code.</p>
+  </section>
+
+  <section
